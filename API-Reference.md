@@ -42,12 +42,26 @@ Swagger UI at **http://localhost:4000/api/docs**; the raw spec is at `/api/opena
 | --- | --- | --- |
 | `GET /contacts` | `contacts:read` | List with search, filters, sort and paging |
 | `POST /contacts` | `contacts:write` | Create |
+| `GET /contacts/{id}/overview` | `contacts:read` | The contact with its activities, tasks, emails and notes (first 50 of each; a section you may not read is `null`) |
 | `GET /contacts/{id}` | `contacts:read` | One contact, with what deleting it would affect and whether you may delete it |
 | `PATCH /contacts/{id}` | `contacts:write` | Update (only what you send; `null` clears a field) |
 | `DELETE /contacts/{id}` | `contacts:delete`, or `contacts:delete_own` for your own | Delete |
 | `POST /contacts/import` | `contacts:write` | Import CSV (`?dryRun=true` to preview) |
 | `GET /contacts/export` | `contacts:export` | Download CSV of what matches the filters |
 | `GET /companies`, `GET /tags` | `companies:read`, `contacts:read` | Suggestions and filter options |
+| `GET /companies/details` | `companies:read` | Companies with industry, employees, revenue, website and counts (search, paging) |
+| `GET /companies/{id}` | `companies:read` | One company |
+| `GET /companies/{id}/overview` | `companies:read` | The company with its contacts, deals and notes (first 50 of each; a section you may not read is `null`) |
+| `POST /companies` | `companies:write` | Create (only `name` required; names unique ignoring case) |
+| `PATCH /companies/{id}` | `companies:write` | Update (only what you send; `null` clears an optional field) |
+| `POST /notes` | `notes:write` | Add a note to a contact, company or deal (exactly one of `contactId`, `companyId`, `dealId`) |
+| `PATCH /notes/{id}` | `notes:write` | Edit a note (author only) |
+| `DELETE /notes/{id}` | `notes:delete`, or your own | Delete a note |
+| `GET /tags/details` | `contacts:read` | Tags with colour and usage counts |
+| `PATCH /tags/{id}`, `DELETE /tags/{id}` | `tags:manage` | Rename or recolour; delete (removes it from every record) |
+| `POST /contacts/bulk-tags` | `contacts:write` | Add and/or remove tags on up to 500 contacts, all or nothing |
+
+The contact list and export take `tag` repeated for several tags (`?tag=a&tag=b`) and `tagMode=any|all`.
 
 Quick-create (used by the dashboard's quick actions): `POST /leads`, `POST /deals`, `POST /tasks`, each taking only
 the essentials. Deals start in the first stage of the default pipeline.
