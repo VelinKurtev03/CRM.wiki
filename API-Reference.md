@@ -54,6 +54,20 @@ Swagger UI at **http://localhost:4000/api/docs**; the raw spec is at `/api/opena
 | `GET /companies/{id}/overview` | `companies:read` | The company with its contacts, deals and notes (first 50 of each; a section you may not read is `null`) |
 | `POST /companies` | `companies:write` | Create (only `name` required; names unique ignoring case) |
 | `PATCH /companies/{id}` | `companies:write` | Update (only what you send; `null` clears an optional field) |
+| `GET /pipelines` | `deals:read` | Pipelines with their stages in order, default first |
+| `GET /deals` | `deals:read` | Deals newest first (search `q` on name or company, filter `status`, paging) |
+| `GET /deals/{id}` | `deals:read` | One deal |
+| `POST /deals` | `deals:write` | Create (only `title` required; starts in the default pipeline's first stage unless `stageId` is given) |
+| `PATCH /deals/{id}` | `deals:write` | Update (only what you send; `null` clears the date, company or contact; a stage change reopens or closes the deal) |
+| `GET /leads` | `leads:read` | Leads newest first (search `q`, filter `status`, `priority`, paging) with the number of leads in each stage |
+| `GET /leads/{id}` | `leads:read` | One lead |
+| `GET /leads/owners` | `leads:assign` | Active users a lead can be given to |
+| `POST /leads` | `leads:write` | Create (only `title` required; owner is the caller, another owner needs `leads:assign`) |
+| `PATCH /leads/{id}` | `leads:write` | Update (only what you send; `null` clears an optional field; changing `ownerId` needs `leads:assign` and is audited) |
+| `GET /leads/{id}/attachments` | `leads:read` | The lead's files (without their contents) |
+| `POST /leads/{id}/attachments` | `leads:write` | Attach a file: body is the file as `application/octet-stream`, `?name=` and `?type=`; 10 MB, 25 per lead |
+| `GET /leads/{id}/attachments/{attachmentId}` | `leads:read` | Download a file |
+| `DELETE /leads/{id}/attachments/{attachmentId}` | `leads:write` | Remove a file |
 | `POST /notes` | `notes:write` | Add a note to a contact, company or deal (exactly one of `contactId`, `companyId`, `dealId`) |
 | `PATCH /notes/{id}` | `notes:write` | Edit a note (author only) |
 | `DELETE /notes/{id}` | `notes:delete`, or your own | Delete a note |
