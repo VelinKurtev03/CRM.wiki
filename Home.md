@@ -25,6 +25,8 @@ A customer relationship manager: contacts, companies, leads, deals, tasks and re
 - Pipelines and stages (admins): [[Pipelines]]
 - Notes on contacts, companies and deals: [[Notes]]
 - Logging calls, meetings, emails and SMS: [[Activities]]
+- Creating tasks with an assignee, due date, priority and status, and filtering the task list: [[Tasks]]
+- Day, week and month calendar of your meetings, calls, tasks and deal deadlines: [[Calendar]]
 - Running it safely: [[Security and Operations]]
 - Every endpoint: [[API Reference]]
 
