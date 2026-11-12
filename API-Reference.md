@@ -36,6 +36,19 @@ Swagger UI at **http://localhost:4000/api/docs**; the raw spec is at `/api/opena
 | `GET /dashboard/revenue` | `reports:read` | Revenue won per month, last 12 months |
 | `GET /dashboard/attention` | signed in | Your open tasks, latest team activity, your notifications |
 
+## Reports
+
+| Endpoint | Needs | Purpose |
+| --- | --- | --- |
+| `GET /reports/monthly-sales?year=` | `reports:read` | Deals won, revenue and average deal for each month of a year, with totals |
+| `GET /reports/revenue?year=` | `reports:read` | Revenue per month with running total and previous year, year-on-year change, revenue by pipeline |
+| `GET /reports/funnel?pipelineId=` | `reports:read` | Deals per stage, deals that reached each stage, stage-to-stage conversion, lost deals, bottleneck |
+| `GET /reports/lead-conversion?year=` | `reports:read` | Leads created in a year: converted, lost, open, rate, by month and by source |
+| `GET /reports/win-rate?year=` | `reports:read` | Won vs lost deals closed in a year, win rate by month and pipeline |
+| `GET /reports/lost-deals?year=` | `reports:read` | Deals lost in a year: totals, by month and pipeline, ten biggest |
+| `GET /reports/filter-options` | `reports:read` | Active users and pipelines to filter reports by |
+| `GET /reports/team-performance?year=` | `reports:read` | One row per person: deals won and lost, win rate, revenue, open deals, leads, activities, tasks; team totals |
+
 ## Contacts and related
 
 | Endpoint | Needs | Purpose |
